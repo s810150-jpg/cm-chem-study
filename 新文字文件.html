@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>學士後中醫化學：大學課程精華全集 (範例補完版)</title>
+    
+    <!-- MathJax 設定 -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      startup: {
+        typeset: true
+      }
+    };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #2980b9;
+            --light-bg: #f8f9fa;
+            --theory-bg: #e8f8f5;
+            --calc-bg: #fff8e1;
+            --theory-border: #1abc9c;
+            --calc-border: #f1c40f;
+        }
+        body {
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            line-height: 1.7;
+            color: #333;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+            padding-bottom: 120px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1em;
+            font-weight: 500;
+        }
+        
+        /* 導覽列 */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border-radius: 0 0 15px 15px;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .nav-btn {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #e0e0e0;
+            color: #555;
+            font-weight: bold;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 8px rgba(41, 128, 185, 0.4);
+        }
+
+        /* 內容區塊 */
+        .subject-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .subject-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .chapter-header {
+            padding: 18px 25px;
+            background: linear-gradient(to right, #ffffff, #fdfdfd);
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary);
+            transition: background 0.3s;
+        }
+        .chapter-header:hover {
+            background: #f8f9fa;
+        }
+        .chapter-header i {
+            color: var(--accent);
+        }
+        .chapter-body {
+            padding: 30px;
+            display: none;
+        }
+
+        /* 理論與計算風格 */
+        .theory-block {
+            background-color: var(--theory-bg);
+            border-left: 5px solid var(--theory-border);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+        }
+        .theory-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #16a085;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #a2d9ce;
+            padding-bottom: 5px;
+        }
+        .calc-block {
+            background-color: var(--calc-bg);
+            border-left: 5px solid var(--calc-border);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .calc-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d35400;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #fad7a0;
+            padding-bottom: 5px;
+        }
+        
+        /* 圖片容器 */
+        .img-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .img-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* 範例題風格 */
+        .example-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .example-tag {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .solution {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #ccc;
+            font-size: 0.95em;
+            color: #444;
+            background-color: #fafafa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* AI 助手按鈕 */
+        .ai-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+            z-index: 1000;
+        }
+        .ai-float-btn:hover { transform: scale(1.1); }
+
+        /* 聊天視窗 */
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .chat-footer {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95em;
+        }
+        .msg {
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 85%;
+            font-size: 0.95em;
+            line-height: 1.5;
+            position: relative;
+        }
+        .msg-ai { background: white; border: 1px solid #e0e0e0; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .msg-user { background: #d6eaf8; color: #2c3e50; align-self: flex-end; border-bottom-right-radius: 2px; }
+        
+        .gen-btn {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+        .gen-btn:hover { background-color: #732d91; }
+        .ai-result {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            display: none;
+            border: 1px solid #e1bee7;
+            border-left: 4px solid #8e44ad;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>學士後中醫化學：大學課程精華全集</h1>
+    <div class="subtitle">Zumdahl (普化 14 章) + Wade (有機 12 章)</div>
+
+    <div class="nav-container">
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('gen-chem')">普通化學 (General Chem)</button>
+            <button class="nav-btn" onclick="switchTab('org-chem')">有機化學 (Organic Chem)</button>
+        </div>
+    </div>
+
+    <!-- ================= 普通化學 (14章) ================= -->
+    <div id="gen-chem" class="subject-section active">
+        
+        <!-- Ch1 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH1. 化學計量 (Stoichiometry)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>化學反應的本質是原子的重組，原子不滅、質量守恆。最核心的計算觀念是<strong>限量試劑 (Limiting Reactant)</strong>，這決定了反應的終點。</p>
+                    <div class="img-container">
+                        <!-- Embedded SVG: Limiting Reactant -->
+                        <svg width="300" height="150" viewBox="0 0 300 150">
+                            <rect x="10" y="10" width="280" height="130" fill="#f9f9f9" stroke="#ddd" rx="10"/>
+                            <circle cx="50" cy="50" r="15" fill="#e74c3c" /><circle cx="50" cy="90" r="15" fill="#e74c3c" /><circle cx="90" cy="50" r="15" fill="#e74c3c" /><circle cx="90" cy="90" r="15" fill="#e74c3c" />
+                            <text x="70" y="130" text-anchor="middle" font-size="12">反應物 A (過量)</text>
+                            <rect x="130" y="35" width="30" height="30" fill="#3498db" /><rect x="130" y="75" width="30" height="30" fill="#3498db" />
+                            <text x="145" y="130" text-anchor="middle" font-size="12">反應物 B (限量)</text>
+                            <path d="M220 50 L240 50" stroke="#333" stroke-width="2"/><circle cx="220" cy="50" r="15" fill="#e74c3c" /><rect x="235" y="35" width="30" height="30" fill="#3498db" />
+                            <path d="M220 90 L240 90" stroke="#333" stroke-width="2"/><circle cx="220" cy="90" r="15" fill="#e74c3c" /><rect x="235" y="75" width="30" height="30" fill="#3498db" />
+                            <text x="240" y="130" text-anchor="middle" font-size="12">產物 (決定於 B)</text>
+                        </svg>
+                        <div class="img-caption">示意圖：反應物 B 用完反應即停止，B 即為限量試劑。</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：百分產率</span>
+                    <p>\( \text{產率 \%} = \frac{\text{實際產量}}{\text{理論產量}} \times 100\% \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 理論上可得 20g 產物，但實驗最後只收集到 16g，求產率？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( \frac{16}{20} \times 100\% = 80\% \)
+                        </div>
+                    </div>
+                    <button class="gen-btn" onclick="generateProblem('化學計量限量試劑與產率', this)"><i class="fas fa-robot"></i> 生成進階練習題</button>
+                    <div class="ai-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch2 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH2. 原子結構 (Atomic Structure)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>電子具有波粒二象性。薛丁格方程式描述電子在原子核外的機率分佈，稱為「軌域」。</p>
+                    <ul>
+                        <li><strong>量子數</strong>：n (大小), l (形狀), ml (方位), ms (自旋)。</li>
+                        <li><strong>週期性</strong>：半徑 (左下大)、游離能 (右上大)、電負度 (右上大)。</li>
+                    </ul>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：光子能量</span>
+                    <p>\( E = h\nu = \frac{hc}{\lambda} \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 已知紅光波長 700 nm，求其能量？(h=6.6×10⁻³⁴, c=3×10⁸)
+                        <div class="solution">
+                            <strong>詳解：</strong> 注意單位換算 \(700nm = 7 \times 10^{-7}m\)。<br>
+                            \( E = \frac{6.6 \times 10^{-34} \times 3 \times 10^8}{7 \times 10^{-7}} \approx 2.8 \times 10^{-19} J \)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch3 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH3. 化學鍵結 (Bonding)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>VSEPR 理論</strong>：電子對互斥決定分子形狀。</p>
+                    <div class="img-container">
+                        <!-- Embedded SVG: VSEPR Methane -->
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="20" fill="#2c3e50" />
+                            <text x="100" y="105" text-anchor="middle" fill="white" font-size="12">C</text>
+                            <line x1="100" y1="80" x2="100" y2="40" stroke="#333" stroke-width="4"/>
+                            <circle cx="100" cy="30" r="10" fill="#95a5a6" />
+                            <line x1="100" y1="120" x2="70" y2="160" stroke="#333" stroke-width="4"/>
+                            <circle cx="65" cy="165" r="10" fill="#95a5a6" />
+                            <line x1="100" y1="120" x2="130" y2="160" stroke="#333" stroke-width="4"/>
+                            <circle cx="135" cy="165" r="10" fill="#95a5a6" />
+                            <text x="100" y="190" text-anchor="middle" font-size="12" fill="#555">正四面體 (109.5°)</text>
+                        </svg>
+                        <div class="img-caption">VSEPR 範例：甲烷 (CH4) 為正四面體結構</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：鍵級 (Bond Order)</span>
+                    <p>\( BO = \frac{1}{2}(N_{bonding} - N_{antibonding}) \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> \(He_2\) 分子是否存在？
+                        <div class="solution">
+                            <strong>詳解：</strong> He 有 2 電子，\(He_2\) 有 4 電子 (2個在 \(\sigma_{1s}\)，2個在 \(\sigma^*_{1s}\))。<br>
+                            \( BO = \frac{1}{2}(2 - 2) = 0 \)。鍵級為 0，代表分子不存在。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch4 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH4. 氣體 (Gases)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>理想氣體假設：分子本身無體積、分子間無作用力。<strong>Graham 擴散定律</strong>：氣體擴散速率與分子量平方根成反比。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：理想氣體方程式</span>
+                    <p>\( PV = nRT \quad (R=0.082) \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 27°C (300K), 1 atm, 24.6L 的氣體有多少莫耳？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( 1 \times 24.6 = n \times 0.082 \times 300 \rightarrow n = 1 \text{ mol} \)
+                        </div>
+                    </div>
+                    <button class="gen-btn" onclick="generateProblem('氣體計算', this)"><i class="fas fa-robot"></i> 生成進階練習題</button>
+                    <div class="ai-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch5 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH5. 液體與固體 (Liquids & Solids)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>分子間作用力 (IMF)</strong> 決定沸點：氫鍵 > 偶極-偶極力 > 倫敦分散力。晶體結構分為 SC, BCC, FCC。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：Bragg's Law</span>
+                    <p>\( n\lambda = 2d\sin\theta \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> X光繞射計算晶面間距 d。
+                        <div class="solution">
+                            <strong>詳解：</strong> 將角度 \(\theta\) 與波長 \(\lambda\) 代入公式即可求得 d。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch6 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH6. 溶液性質 (Properties of Solutions)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>依數性質</strong>：物理性質的改變只取決於溶質粒子數量。包括蒸氣壓下降 (Raoult's Law)、沸點上升、凝固點下降、滲透壓。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：沸點上升</span>
+                    <p>\( \Delta T_b = i \cdot K_b \cdot m \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 1m NaCl 水溶液 (\(i=2\))，\(K_b=0.5\)，沸點上升多少？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( \Delta T = 2 \times 0.5 \times 1 = 1^\circ C \)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch7 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH7. 化學動力學 (Kinetics)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>研究反應速率。<strong>速率定律式</strong>由實驗決定級數。<strong>催化劑</strong>降低活化能 \(E_a\)。</p>
+                    <div class="img-container">
+                        <!-- Embedded SVG: Activation Energy -->
+                        <svg width="300" height="200" viewBox="0 0 300 200">
+                            <line x1="30" y1="180" x2="280" y2="180" stroke="#333" stroke-width="2"/>
+                            <line x1="30" y1="180" x2="30" y2="20" stroke="#333" stroke-width="2"/>
+                            <text x="280" y="195" font-size="12">反應進程</text>
+                            <text x="10" y="20" font-size="12" writing-mode="tb">能量</text>
+                            <path d="M30 140 Q 150 20 280 160" fill="none" stroke="#e74c3c" stroke-width="3"/>
+                            <text x="35" y="135" font-size="12">反應物</text>
+                            <text x="240" y="175" font-size="12">產物</text>
+                            <line x1="30" y1="140" x2="150" y2="140" stroke="#999" stroke-dasharray="4"/>
+                            <text x="160" y="110" font-size="12" fill="#2980b9">Ea (活化能)</text>
+                        </svg>
+                        <div class="img-caption">反應位能圖：活化能 ($E_a$) 越低，反應速率越快</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：一級反應半生期</span>
+                    <p>\( t_{1/2} = \frac{0.693}{k} \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 某藥物代謝速率常數 \(k=0.693 h^{-1}\)，求半生期？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( t_{1/2} = 0.693 / 0.693 = 1 \text{ 小時} \)
+                        </div>
+                    </div>
+                    <button class="gen-btn" onclick="generateProblem('動力學半生期', this)"><i class="fas fa-robot"></i> 生成進階練習題</button>
+                    <div class="ai-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch8 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH8. 化學平衡 (Chemical Equilibrium)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>動態平衡時正逆反應速率相等。<strong>勒沙特列原理</strong>：平衡會移動以抵消干擾。注意：只有<strong>溫度</strong>改變會改變 K 值。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：Kp 與 Kc 關係</span>
+                    <p>\( K_p = K_c(RT)^{\Delta n} \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> \(2A(g) \rightleftharpoons B(g)\)，\(\Delta n = 1-2 = -1\)。
+                        <div class="solution">
+                            <strong>詳解：</strong> \( K_p = K_c(RT)^{-1} \)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch9 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH9. 酸鹼化學 (Acids and Bases)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>Brønsted-Lowry (質子轉移) 與 Lewis (電子對轉移) 定義。<strong>緩衝溶液</strong>利用共離子效應穩定 pH。</p>
+                    <div class="img-container">
+                        <!-- Embedded SVG: Titration Curve -->
+                        <svg width="300" height="200" viewBox="0 0 300 200">
+                            <line x1="40" y1="180" x2="280" y2="180" stroke="#333" stroke-width="2"/>
+                            <line x1="40" y1="180" x2="40" y2="20" stroke="#333" stroke-width="2"/>
+                            <text x="150" y="195" font-size="12">加入鹼體積</text>
+                            <text x="10" y="100" font-size="12" writing-mode="tb">pH</text>
+                            <path d="M40 160 C 100 150, 140 140, 150 100 C 160 60, 200 40, 280 40" fill="none" stroke="#8e44ad" stroke-width="3"/>
+                            <circle cx="150" cy="100" r="4" fill="#e74c3c"/>
+                            <text x="160" y="100" font-size="10">當量點</text>
+                        </svg>
+                        <div class="img-caption">強鹼滴定弱酸的 pH 曲線示意圖</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：Henderson-Hasselbalch</span>
+                    <p>\( pH = pK_a + \log\frac{[A^-]}{[HA]} \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 醋酸 (\(pKa=4.7\)) 與醋酸根濃度相等時，pH 為何？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( \log(1)=0 \)，故 \( pH = 4.7 \)。(半當量點)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch10 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH10. 溶解度平衡 (Solubility Equilibria)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>溶度積常數 (Ksp)</strong> 決定難溶鹽的溶解極限。同離子效應會降低溶解度，錯離子形成會增加溶解度。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：Ksp 計算</span>
+                    <p>對於 \(AB_2\) 型鹽類 ($MgF_2$)，若溶解度為 \(s\)，則 \(K_{sp} = [A][B]^2 = (s)(2s)^2 = 4s^3\)。</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 已知 $PbCl_2$ 溶解度 $s=0.01M$，求 $K_{sp}$？
+                        <div class="solution">
+                            <strong>詳解：</strong> $K_{sp} = 4s^3 = 4(0.01)^3 = 4 \times 10^{-6}$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch11 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH11. 熱力學 (Thermodynamics)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>熵 (Entropy, S)</strong> 宇宙總亂度增加是自發趨勢。<strong>吉布斯自由能 (G)</strong> 綜合了焓與熵，決定反應在定溫定壓下的自發性。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：自由能</span>
+                    <p>\( \Delta G = \Delta H - T\Delta S \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 若 \(\Delta H < 0\) (放熱) 且 \(\Delta S > 0\) (亂度增)，反應是否自發？
+                        <div class="solution">
+                            <strong>詳解：</strong> \(\Delta G\) 永遠為負，任何溫度下皆自發。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch12 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH12. 電化學 (Electrochemistry)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>利用氧化還原產生電流。<strong>陽極 (Anode)</strong> 發生氧化，<strong>陰極 (Cathode)</strong> 發生還原。電子由陽極流向陰極。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：Nernst 方程式</span>
+                    <p>\( E = E^\circ - \frac{0.0592}{n} \log Q \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 濃差電池中，濃度低的一端是陽極還是陰極？
+                        <div class="solution">
+                            <strong>詳解：</strong> 濃度低的一端傾向增加濃度(氧化溶解)，故為陽極。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch13 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH13. 過渡金屬與配位化學 (Coordination)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>晶場理論 (CFT)</strong>：配位基的電子對排斥金屬的 d 軌域，導致能階分裂，產生顏色與磁性。</p>
+                    <ul>
+                        <li>強場配位基 (如 \(CN^-\))：分裂大，低自旋。</li>
+                        <li>弱場配位基 (如 \(Cl^-\))：分裂小，高自旋。</li>
+                    </ul>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：自旋磁矩</span>
+                    <p>$\mu_{s.o.} = \sqrt{n(n+2)} \text{ B.M.}$ ($n$為未成對電子數)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 高自旋 $Fe^{3+}$ ($d^5$) 的磁矩？
+                        <div class="solution">
+                            <strong>詳解：</strong> 有 5 個未成對電子，$\mu = \sqrt{5(5+2)} = \sqrt{35} \approx 5.9 \text{ B.M.}$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ch14 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH14. 核化學 (Nuclear Chemistry)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>原子核的變化。<strong>Alpha 衰變</strong>放出氦核 (\(^4_2He\))，<strong>Beta 衰變</strong>放出電子。核衰變動力學遵循一級反應。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心公式：質能互換</span>
+                    <p>\( E = \Delta m c^2 \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 質量虧損 1 kg 釋放多少能量？ ($c=3\times 10^8$)
+                        <div class="solution">
+                            <strong>詳解：</strong> $E = 1 \times (3\times 10^8)^2 = 9 \times 10^{16} \text{ J}$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= 有機化學 (12章) ================= -->
+    <div id="org-chem" class="subject-section">
+        
+        <!-- Org Ch1 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH1. 結構與鍵結 (Structure & Bonding)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>有機化學的基礎。<strong>共振 (Resonance)</strong> 穩定電荷。<strong>酸鹼性 (ARIO)</strong>：原子大小(Atom)、共振(Resonance)、誘導(Induction)、軌域(Orbital) 決定酸度。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心計算：不飽和度 (DoU)</span>
+                    <p>\( DoU = C - \frac{H}{2} + \frac{N}{2} + 1 \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> \(C_6H_6\) (苯) 的 DoU？
+                        <div class="solution">
+                            <strong>詳解：</strong> \( 6 - 3 + 1 = 4 \) (1個環 + 3個雙鍵)。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch2 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH2. 烷類與環烷類 (Alkanes)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>構形 (Conformation)</strong>：單鍵旋轉。環己烷的<strong>椅式構形</strong>最穩定，大基團(如 t-butyl) 必須鎖定在赤道鍵 (Equatorial) 以減少立體障礙。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch3 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH3. 立體化學 (Stereochemistry)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>掌性 (Chirality)</strong> 與對映異構物。<strong>R/S 命名</strong>規則。光學活性與外消旋混合物(Racemic mixture)。</p>
+                </div>
+                <div class="calc-block">
+                    <span class="calc-title"><i class="fas fa-calculator"></i> 核心計算：比旋光度</span>
+                    <p>\( [\alpha] = \frac{\alpha_{obs}}{l \times c} \)</p>
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 觀測旋光度 $+12^\circ$，管長 2 dm，濃度 0.2 g/mL，求比旋光度？
+                        <div class="solution">
+                            <strong>詳解：</strong> $[\alpha] = \frac{12}{2 \times 0.2} = +30^\circ$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch4 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH4. 鹵烷反應 (SN1/SN2/E1/E2)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>考試必考！</p>
+                    <ul>
+                        <li><strong>SN2</strong>：背面攻擊，反轉組態，一級鹵烷最快。</li>
+                        <li><strong>SN1</strong>：生成碳陽離子，外消旋，三級鹵烷最快。</li>
+                        <li><strong>E2</strong>：反式共平面消除，強鹼。</li>
+                    </ul>
+                    <div class="img-container">
+                        <!-- Embedded SVG: SN2 Mechanism -->
+                        <svg width="300" height="150" viewBox="0 0 300 150">
+                            <circle cx="30" cy="75" r="10" fill="#e74c3c" />
+                            <text x="30" y="95" font-size="10" text-anchor="middle">Nu-</text>
+                            <circle cx="120" cy="75" r="15" fill="#333" />
+                            <circle cx="150" cy="75" r="10" fill="#27ae60" />
+                            <line x1="120" y1="75" x2="150" y2="75" stroke="#333" stroke-width="2"/>
+                            <line x1="120" y1="75" x2="100" y2="50" stroke="#333" stroke-width="2"/>
+                            <line x1="120" y1="75" x2="100" y2="100" stroke="#333" stroke-width="2"/>
+                            <path d="M40 75 Q 80 40 110 65" fill="none" stroke="#e74c3c" stroke-width="2"/>
+                            <text x="250" y="75" font-size="12" text-anchor="middle">背面攻擊 -> 構型反轉</text>
+                        </svg>
+                        <div class="img-caption">SN2 反應機構：親核劑背面攻擊，導致立體構型翻轉 (如雨傘開花)</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <button class="gen-btn" onclick="generateProblem('SN1 SN2 反應判斷', this)"><i class="fas fa-robot"></i> AI 出題練習</button>
+                    <div class="ai-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch5 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH5. 烯類 (Alkenes)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>親電加成反應。<strong>馬可尼可夫法則</strong>：H 加在 H 多的碳上。<strong>反式加成</strong>：鹵素加成 ($Br_2$)。<strong>順式加成</strong>：氫化 ($H_2/Pd$)、冷 $KMnO_4$。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch6 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH6. 炔類 (Alkynes)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>末端炔具有酸性 ($pK_a \approx 25$)，可形成乙炔負離子作為強親核劑進行碳鏈增長。還原反應：Lindlar's (順式)，Na/NH3 (反式)。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch7 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH7. 醇、酚、醚 (Alcohols, Phenols)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>醇的氧化：一級醇用 PCC 變醛，用 Jones 變酸。醇轉化為鹵烷 ($SOCl_2, PBr_3$)。酚的酸性比醇強 (共振)。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch8 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH8. 共軛系統 (Conjugated Systems)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>Diels-Alder 反應</strong>：[4+2] 環加成。立體專一性 (Syn addition, Endo rule)。熱力學控制 (高溫) vs 動力學控制 (低溫)。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch9 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH9. 芳香族化學 (Aromatics)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>休克爾法則 (4n+2)</strong> 判斷芳香性。<strong>親電芳香取代 (EAS)</strong>：鹵化、硝化、磺化。取代基導向：OH/NH2 (鄰對位活化)，NO2 (間位鈍化)。</p>
+                    <div class="img-container">
+                        <!-- Embedded SVG: Benzene -->
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <!-- Benzene Ring -->
+                            <polygon points="100,40 152,70 152,130 100,160 48,130 48,70" fill="none" stroke="#333" stroke-width="3"/>
+                            <circle cx="100" cy="100" r="30" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="5,5"/>
+                            <text x="100" y="190" text-anchor="middle" font-size="12">苯 (Benzene)</text>
+                        </svg>
+                        <div class="img-caption">苯環的共振穩定性 (6個 pi 電子，符合 4n+2)</div>
+                    </div>
+                </div>
+                <div class="calc-block">
+                    <div class="example-card">
+                        <span class="example-tag">引導範例</span>
+                        <strong>題目：</strong> 吡咯 (Pyrrole, 5員環含1個N) 是否芳香？
+                        <div class="solution">
+                            <strong>詳解：</strong> N 上的一對孤對電子參與共振，總 \(\pi\) 電子數=6 (4n+2, n=1)，故為芳香族。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch10 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH10. 醛與酮 (Aldehydes & Ketones)</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>羰基碳是親電中心，發生<strong>親核加成</strong>。重要反應：Grignard 反應 (碳鏈增長)、Wittig 反應 (製備烯類)、縮醛 (保護基)。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch11 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH11. 羧酸及其衍生物</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p><strong>親核醯基取代 (NAS)</strong>。反應活性：醯氯 > 酸酐 > 酯 > 醯胺。Fischer 酯化反應 (酸+醇 \(\rightarrow\) 酯)。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Org Ch12 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                <span>CH12. 胺類與生物分子</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="chapter-body">
+                <div class="theory-block">
+                    <span class="theory-title"><i class="fas fa-book-open"></i> 理論核心</span>
+                    <p>胺的鹼性：脂肪胺 > 氨 > 芳香胺。Hofmann 消除 (生成少取代烯)。重氮鹽反應 (Sandmeyer) 用於芳香環取代。</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AI 按鈕 -->
+    <div class="ai-float-btn" onclick="toggleChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- 聊天視窗 -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>🎓 AI 備考教練</span>
+            <span style="cursor:pointer" onclick="toggleChat()"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg msg-ai">
+                你好！我已經準備好這 26 章的所有化學知識。
+                <br><br>
+                你可以點擊章節標題展開內容，或是直接問我：「請出一題關於緩衝溶液的題目」。
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" class="chat-input" id="userInput" placeholder="輸入問題..." onkeypress="handleKey(event)">
+            <button class="gen-btn" style="margin:0; border-radius: 50%; width: 40px; height: 40px; justify-content: center;" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // 系統自動填入
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.subject-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function toggleChapter(header) {
+            const body = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            if (body.style.display === "block") {
+                body.style.display = "none";
+                icon.className = "fas fa-chevron-down";
+            } else {
+                body.style.display = "block";
+                icon.className = "fas fa-chevron-up";
+            }
+        }
+
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleKey(e) {
+            if(e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            appendMsg(text, 'user');
+            input.value = '';
+            
+            const loadingId = appendMsg('思考中...', 'ai');
+
+            try {
+                const response = await callGemini(text);
+                document.getElementById(loadingId).innerText = response;
+            } catch(e) {
+                document.getElementById(loadingId).innerText = "連線錯誤，請稍後再試。";
+            }
+        }
+
+        function appendMsg(text, type) {
+            const body = document.getElementById('chatBody');
+            const div = document.createElement('div');
+            div.className = `msg msg-${type}`;
+            div.id = 'msg-' + Date.now();
+            div.innerText = text;
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+            return div.id;
+        }
+
+        async function generateProblem(topic, btn) {
+            const resultDiv = btn.nextElementSibling;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 出題中...';
+            resultDiv.style.display = 'block';
+            resultDiv.innerText = 'AI 老師正在設計題目...';
+
+            const prompt = `請針對化學主題「${topic}」出一道適合初學者的練習題。
+            要求：
+            1. 題目要有明確的數字或情境。
+            2. 提供【詳解】，步驟要像家教一樣一步步引導。
+            3. 最後補充一個【觀念小撇步】。`;
+
+            try {
+                const res = await callGemini(prompt);
+                resultDiv.innerText = res;
+            } catch(e) {
+                resultDiv.innerText = "生成失敗。";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-robot"></i> 再出一題';
+            }
+        }
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+    </script>
+</body>
+</html>
+記住以上內容
